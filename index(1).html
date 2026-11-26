@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>MY TRAINING — дневник тренировок</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c2f;--panel2:#1b2740;--text:#f4f7fb;--muted:#9aa8bd;--line:#2a3853;--accent:#9be15d;--accent2:#b7f47e;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:720px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{font-weight:900;letter-spacing:1.8px;font-size:20px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:4px}.mark{background:var(--accent);color:#14200b;border-radius:14px;width:46px;height:46px;display:grid;place-items:center;font-size:23px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}.stat{padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:5px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#10182a;padding:5px;border-radius:14px;margin:16px 0}.tabs button{background:transparent;border:0;color:var(--muted);padding:11px 5px;border-radius:10px;font-weight:700}.tabs button.active{background:var(--panel2);color:var(--text)}
+.card{padding:17px;margin-bottom:13px}.heading{font-size:18px;font-weight:800;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#0e1729;color:var(--text);padding:13px;border-radius:11px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:72px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button{cursor:pointer;font:inherit}.primary{width:100%;background:var(--accent);color:#17220d;border:0;border-radius:13px;padding:15px;font-weight:850;margin-top:15px}.primary:active{transform:scale(.99)}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:10px}.danger{color:var(--red);background:transparent;border:1px solid #633b49;padding:8px 10px;border-radius:9px;font-size:12px}
+.segment{display:flex;gap:7px;flex-wrap:wrap}.segment button{border:1px solid var(--line);background:#0e1729;color:var(--muted);padding:9px 12px;border-radius:10px}.segment button.sel{border-color:var(--accent);color:var(--accent);background:#1a2b22}
+.setrow{display:grid;grid-template-columns:34px 1fr 1fr 34px;gap:7px;align-items:center;margin:8px 0}.setrow input{padding:10px;text-align:center}.setnum{color:var(--muted);text-align:center;font-size:13px}.mini{font-size:11px;color:var(--muted);margin-top:3px}
+.entry{padding:14px 0;border-top:1px solid var(--line)}.entry:first-child{border-top:0}.entrytop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.entryname{font-weight:800}.pill{font-size:11px;color:var(--accent);background:#213426;padding:5px 8px;border-radius:20px;white-space:nowrap}.entrymeta{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.5}.actions{display:flex;gap:7px;margin-top:10px}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty b{display:block;color:var(--text);margin:8px}
+.progressbar{height:7px;background:#26334a;border-radius:10px;overflow:hidden;margin-top:9px}.progressbar span{display:block;height:100%;background:var(--accent);border-radius:10px}
+.footer{text-align:center;color:#718099;font-size:11px;margin:22px 0}.hidden{display:none!important}
+@media(max-width:390px){.app{padding-left:12px;padding-right:12px}.stat strong{font-size:20px}.setrow{grid-template-columns:25px 1fr 1fr 30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">MY TRAINING</div><div class="sub">ЛИЧНЫЙ ДНЕВНИК НАГРУЗОК</div></div><div class="mark">↗</div></header>
+<section class="stats">
+ <div class="stat"><small>Тренировок</small><strong id="statCount">0</strong></div>
+ <div class="stat"><small>Минут активности</small><strong id="statMinutes">0</strong></div>
+ <div class="stat"><small>Упражнений</small><strong id="statExercises">0</strong></div>
+</section>
+<nav class="tabs">
+ <button class="active" data-tab="add">Записать</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button>
+</nav>
+<main>
+<section id="tab-add">
+ <div class="card">
+  <h2 class="heading">Новая тренировка</h2>
+  <label>Тип активности</label>
+  <div class="segment" id="types">
+   <button class="sel" data-type="Силовая">Силовая</button><button data-type="Бег">Бег</button><button data-type="Ходьба">Ходьба</button><button data-type="Велосипед">Велосипед</button><button data-type="Плавание">Плавание</button><button data-type="Другое">Другое</button>
+  </div>
+  <label>Дата</label><input type="date" id="date">
+  <label>Название упражнения / активности</label><input id="name" placeholder="Например: Жим лёжа или утренняя пробежка">
+  <div id="strengthFields">
+   <label>Подходы</label><div id="sets"></div>
+   <button class="secondary" id="addSet" type="button">＋ Добавить подход</button>
+   <div class="mini">Укажи вес и повторения для каждого подхода.</div>
+  </div>
+  <div class="grid2">
+   <div><label>Длительность, мин</label><input id="duration" type="number" min="0" inputmode="decimal" placeholder="45"></div>
+   <div><label>Дистанция, км</label><input id="distance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="5"></div>
+  </div>
+  <label>Самочувствие / интенсивность</label>
+  <select id="feeling"><option value="">Не указано</option><option>Легко</option><option>Нормально</option><option>Тяжело</option><option>На пределе</option></select>
+  <label>Заметки</label><textarea id="notes" placeholder="Сон, самочувствие, техника, что улучшить..."></textarea>
+  <button class="primary" id="save">СОХРАНИТЬ ТРЕНИРОВКУ</button>
+ </div>
+</section>
+<section id="tab-history" class="hidden">
+ <div class="card"><h2 class="heading">История тренировок</h2><div id="historyList"></div></div>
+</section>
+<section id="tab-progress" class="hidden">
+ <div class="card"><h2 class="heading">Прогресс по упражнениям</h2><p class="muted" style="font-size:13px">Сравнение лучшего рабочего веса в каждой записи.</p><div id="progressList"></div></div>
+ <div class="card"><h2 class="heading">Резервная копия</h2><p class="muted" style="font-size:13px">Экспортируй дневник в файл, чтобы перенести или сохранить записи.</p><button class="secondary" id="export">Скачать резервную копию</button> <label class="secondary" style="display:inline-block">Импортировать файл<input type="file" id="import" accept=".json,application/json" style="display:none"></label></div>
+</section>
+</main>
+<div class="footer">Данные хранятся локально в этом браузере на устройстве.</div>
+</div>
+<script>
+const KEY='my-training-v1';
+let workouts=JSON.parse(localStorage.getItem(KEY)||'[]');
+let type='Силовая', editId=null;
+const $=id=>document.getElementById(id);
+const today=new Date(); $('date').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+function persist(){localStorage.setItem(KEY,JSON.stringify(workouts));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addSet(weight='',reps=''){const n=$('sets').children.length+1;const row=document.createElement('div');row.className='setrow';row.innerHTML=`<div class="setnum">${n}</div><input type="number" min="0" step="0.5" placeholder="Вес, кг" value="${weight}" class="sw" inputmode="decimal"><input type="number" min="0" placeholder="Повторы" value="${reps}" class="sr" inputmode="numeric"><button class="danger" type="button" aria-label="Удалить подход">×</button>`;row.querySelector('button').onclick=()=>{row.remove();renumber()};$('sets').append(row);renumber()}
+function renumber(){[...$('sets').children].forEach((r,i)=>r.querySelector('.setnum').textContent=i+1)}
+addSet();
+$('addSet').onclick=()=>addSet();
+$('types').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b)return;type=b.dataset.type;document.querySelectorAll('#types button').forEach(x=>x.classList.toggle('sel',x===b));$('strengthFields').classList.toggle('hidden',type!=='Силовая')});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));['add','history','progress'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));render()});
+$('save').onclick=()=>{
+ const name=$('name').value.trim();if(!name){$('name').focus();alert('Добавь название упражнения или активности.');return}
+ const sets=type==='Силовая'?[...$('sets').children].map(r=>({weight:Number(r.querySelector('.sw').value)||0,reps:Number(r.querySelector('.sr').value)||0})).filter(s=>s.weight||s.reps):[];
+ const item={id:editId||Date.now(),type,date:$('date').value,name,sets,duration:Number($('duration').value)||0,distance:Number($('distance').value)||0,feeling:$('feeling').value,notes:$('notes').value.trim()};
+ if(editId){workouts=workouts.map(w=>w.id===editId?item:w);editId=null}else workouts.push(item);
+ persist();clearForm();document.querySelector('[data-tab="history"]').click();
+};
+function clearForm(){ $('name').value='';$('duration').value='';$('distance').value='';$('notes').value='';$('feeling').value='';$('sets').innerHTML='';addSet();$('save').textContent='СОХРАНИТЬ ТРЕНИРОВКУ'}
+function editWorkout(id){const w=workouts.find(x=>x.id===id);if(!w)return;editId=id;type=w.type;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('sel',b.dataset.type===type));$('strengthFields').classList.toggle('hidden',type!=='Силовая');$('date').value=w.date;$('name').value=w.name;$('duration').value=w.duration||'';$('distance').value=w.distance||'';$('feeling').value=w.feeling||'';$('notes').value=w.notes||'';$('sets').innerHTML='';(w.sets?.length?w.sets:[{}]).forEach(s=>addSet(s.weight||'',s.reps||''));$('save').textContent='СОХРАНИТЬ ИЗМЕНЕНИЯ';document.querySelector('[data-tab="add"]').click()}
+function removeWorkout(id){if(confirm('Удалить эту запись?')){workouts=workouts.filter(w=>w.id!==id);persist()}}
+function render(){
+ $('statCount').textContent=workouts.length;$('statMinutes').textContent=workouts.reduce((a,w)=>a+(w.duration||0),0);$('statExercises').textContent=new Set(workouts.map(w=>w.name.toLowerCase())).size;
+ const sorted=[...workouts].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $('historyList').innerHTML=sorted.length?sorted.map(w=>`<article class="entry"><div class="entrytop"><div><div class="entryname">${esc(w.name)}</div><div class="mini">${esc(w.date)}</div></div><span class="pill">${esc(w.type)}</span></div><div class="entrymeta">${w.sets?.length?w.sets.map((s,i)=>`Подход ${i+1}: ${s.weight} кг × ${s.reps}`).join(' · '):''}${w.duration?`<br>Время: ${w.duration} мин`:''}${w.distance?` · Дистанция: ${w.distance} км`:''}${w.feeling?`<br>Самочувствие: ${esc(w.feeling)}`:''}${w.notes?`<br>${esc(w.notes)}`:''}</div><div class="actions"><button class="secondary" onclick="editWorkout(${w.id})">Изменить</button><button class="danger" onclick="removeWorkout(${w.id})">Удалить</button></div></article>`).join(''):'<div class="empty">▤<b>Пока нет тренировок</b>Добавь первую запись во вкладке «Записать».</div>';
+ const groups={};workouts.filter(w=>w.type==='Силовая'&&w.sets?.length).forEach(w=>{const best=Math.max(...w.sets.map(s=>s.weight||0));(groups[w.name]??=[]).push({date:w.date,best})});
+ const names=Object.keys(groups);
+ $('progressList').innerHTML=names.length?names.map(n=>{const arr=groups[n].sort((a,b)=>a.date.localeCompare(b.date));const max=Math.max(...arr.map(x=>x.best));const prev=arr.length>1?arr[arr.length-2].best:null;const diff=prev===null?null:max-prev;return `<div class="entry"><div class="entrytop"><b>${esc(n)}</b><span class="pill">${max} кг</span></div><div class="entrymeta">${arr.length} трениров${arr.length===1?'ка':'ки'} · последняя запись ${arr[arr.length-1].date}<br>${diff===null?'Добавь ещё одну тренировку для сравнения':diff>0?`▲ +${diff} кг к предыдущей записи`:diff<0?`▼ ${diff} кг к предыдущей записи`:'Без изменений относительно предыдущей записи'}</div><div class="progressbar"><span style="width:${max?Math.max(3,Math.min(100,max/Math.max(1,max)*100)):0}%"></span></div></div>`}).join(''):'<div class="empty">Тут появится сравнение рабочих весов после силовых тренировок.</div>';
+}
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(workouts,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-training-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('import').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();if(confirm('Заменить текущие записи данными из файла?')){workouts=data;persist();alert('Дневник восстановлен.')}}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''};
+render();
+</script>
+</body></html>
